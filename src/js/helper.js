@@ -69,7 +69,7 @@ window.kirimLogAssesmentWA = function ({ namaMurid, noWa, tanggal, namaCoach, ma
   const infoSisa = sisaSesi !== undefined && sisaSesi !== null ? `\n📊 *Sisa Sesi:* ${sisaSesi} Sesi` : '';
 
   const pesan =
-`*LAPORAN LATIHAN — RPT SWIMMING — RIDZT PRIVATE TEAM* 🏊‍♂️
+`*LAPORAN LATIHAN — RPT SWIMMING (RIDZT PRIVATE TEAM)* 🏊‍♂️
 
 👤 *Murid:* ${namaMurid}
 📅 *${hariTanggal}*
@@ -83,7 +83,8 @@ Terima kasih Ayah/Bunda! 🙏`;
 };
 
 window.chatAdmin = function (pesan = 'Halo Admin Ridzt Private Team (RPT Swimming), saya ingin tanya info kursus renang.') {
-  window.open(`https://wa.me/${CLUB_INFO.waAdmin}?text=${encodeURIComponent(pesan)}`, '_blank');
+  const waAdmin = formatWA(CLUB_INFO?.waAdmin) || '6289656003090';
+  window.open(`https://wa.me/${waAdmin}?text=${encodeURIComponent(pesan)}`, '_blank');
 };
 
 window.kirimPendaftaranWA = function () {

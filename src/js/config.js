@@ -7,5 +7,5 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 export const CLUB_INFO = {
   nama: 'Ridzt Private Team (RPT Swimming)',
-  waAdmin: '6287852587960',
+  waAdmin: '6289656003090',
 };
