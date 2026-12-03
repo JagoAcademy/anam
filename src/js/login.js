@@ -88,7 +88,7 @@ window.prosesLogin = async function (event) {
       return;
     }
 
-    localStorage.setItem('anam_user', JSON.stringify(data));
+    localStorage.setItem('rpt_user', JSON.stringify(data));
     arahkanSesuaiRole(data);
   } catch (err) {
     tampilkanWarning(`Error Sistem: ${err.message}`);
@@ -101,7 +101,7 @@ window.prosesLogin = async function (event) {
 };
 
 window.logout = function () {
-  localStorage.removeItem('anam_user');
+  localStorage.removeItem('rpt_user');
   const userEl = document.getElementById('username') || document.getElementById('login-user');
   const passEl = document.getElementById('password') || document.getElementById('login-pass');
   if (userEl) userEl.value = '';
@@ -111,12 +111,12 @@ window.logout = function () {
 };
 
 window.addEventListener('DOMContentLoaded', () => {
-  const saved = localStorage.getItem('anam_user');
+  const saved = localStorage.getItem('rpt_user');
   if (saved) {
     try {
       arahkanSesuaiRole(JSON.parse(saved));
     } catch {
-      localStorage.removeItem('anam_user');
+      localStorage.removeItem('rpt_user');
     }
   }
 });

@@ -6,8 +6,8 @@ let logCoachCache = [];
 let tabCoachAktif = 'murid';
 
 window.loadCoachDashboard = async function () {
-  const user = JSON.parse(localStorage.getItem('anam_user') || '{}');
-  document.getElementById('coach-greeting').innerText = `Halo, ${user.nama || 'Coach'}`;
+  const user = JSON.parse(localStorage.getItem('rpt_user') || '{}');
+  document.getElementById('coach-greeting').innerText = `Halo, ${user.nama || 'Coach Ridzt'}`;
 
   const [{ data: muridData }, { data: logData }] = await Promise.all([
     supabase.from('murid').select('*').eq('status', 'Aktif').order('nama_murid', { ascending: true }),
@@ -29,12 +29,12 @@ window.setTabCoach = function (tab) {
   const listLog = document.getElementById('coach-list-log');
 
   if (tab === 'murid') {
-    btnMurid.className = 'flex-1 py-2 rounded-xl bg-anam-blue text-white text-xs font-bold transition';
+    btnMurid.className = 'flex-1 py-2 rounded-xl bg-rpt-blue text-white text-xs font-bold transition';
     btnLog.className = 'flex-1 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold transition';
     listMurid.classList.remove('hidden');
     listLog.classList.add('hidden');
   } else {
-    btnLog.className = 'flex-1 py-2 rounded-xl bg-anam-blue text-white text-xs font-bold transition';
+    btnLog.className = 'flex-1 py-2 rounded-xl bg-rpt-blue text-white text-xs font-bold transition';
     btnMurid.className = 'flex-1 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold transition';
     listLog.classList.remove('hidden');
     listMurid.classList.add('hidden');
@@ -66,14 +66,14 @@ window.renderMuridCoach = function () {
     return `
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between gap-3">
         <div>
-          <div class="font-extrabold text-sm text-anam-dark">${m.nama_murid}</div>
+          <div class="font-extrabold text-sm text-rpt-navy">${m.nama_murid}</div>
           <div class="text-[11px] text-slate-500 mt-0.5">
             Program: <b>${m.program}</b> · Sisa Sesi:
-            <span class="font-extrabold ${habis ? 'text-red-500' : 'text-anam-blue'}">${sesi}</span>
+            <span class="font-extrabold ${habis ? 'text-red-500' : 'text-rpt-blue'}">${sesi}</span>
           </div>
         </div>
         <button onclick="bukaModalAssesment(${m.id_murid})"
-          class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${habis ? 'bg-slate-100 text-slate-400' : 'bg-anam-blue hover:bg-blue-800 text-white shadow-sm'}">
+          class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${habis ? 'bg-slate-100 text-slate-400' : 'bg-rpt-navy hover:bg-rpt-blue text-white shadow-sm'}">
           ${habis ? 'Sesi Habis' : '📝 Assesment (-1)'}
         </button>
       </div>
@@ -104,8 +104,8 @@ window.renderLogCoach = function () {
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <div class="font-extrabold text-sm text-anam-dark">${namaMurid}</div>
-            <div class="text-[11px] font-bold text-anam-blue mt-0.5">📅 ${hariTanggal}</div>
+            <div class="font-extrabold text-sm text-rpt-navy">${namaMurid}</div>
+            <div class="text-[11px] font-bold text-rpt-blue mt-0.5">📅 ${hariTanggal}</div>
             <div class="text-[11px] text-slate-500">👨‍🏫 Nama Coach: <b>${item.nama_coach || '-'}</b></div>
           </div>
           <button onclick="kirimWaLogCoach(${item.id})" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-sm shrink-0">
@@ -114,7 +114,7 @@ window.renderLogCoach = function () {
         </div>
 
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700">
-          <div class="font-bold text-anam-dark mb-0.5">Latihan hari ini :</div>
+          <div class="font-bold text-rpt-navy mb-0.5">Latihan hari ini :</div>
           <div class="leading-relaxed whitespace-pre-line">${item.materi || '-'}</div>
         </div>
       </div>
@@ -150,7 +150,7 @@ window.bukaModalAssesment = async function (idMurid) {
     return alert(`Sisa sesi ${m.nama_murid} sudah 0. Hubungi Admin untuk konfirmasi perpanjangan!`);
   }
 
-  const user = JSON.parse(localStorage.getItem('anam_user') || '{}');
+  const user = JSON.parse(localStorage.getItem('rpt_user') || '{}');
   const todayISO = getTodayLocalISO();
 
   document.getElementById('ass-id-murid').value = m.id_murid;
@@ -158,7 +158,7 @@ window.bukaModalAssesment = async function (idMurid) {
   document.getElementById('ass-no-wa').value = m.no_wa || '';
   document.getElementById('ass-nama-murid').value = m.nama_murid;
   document.getElementById('ass-info-sesi').innerText = `Sisa sesi: ${sesi} → menjadi ${sesi - 1} sesi`;
-  document.getElementById('ass-coach').value = user.nama || 'Coach Anam';
+  document.getElementById('ass-coach').value = user.nama || 'Coach Ridzt';
   document.getElementById('ass-tanggal').value = todayISO;
   document.getElementById('ass-materi').value = '';
 
@@ -211,7 +211,7 @@ window.simpanAssesmentDanPotong = async function (kirimWa = false) {
       id_murid: idMurid,
       nama_murid: namaMurid,
       no_wa: noWa || null,
-      nama_coach: namaCoach || 'Coach Anam',
+      nama_coach: namaCoach || 'Coach Ridzt',
       tanggal: tanggal || getTodayLocalISO(),
       materi,
       sisa_sesi_setelah: sisaBaru
@@ -234,7 +234,7 @@ window.simpanAssesmentDanPotong = async function (kirimWa = false) {
       alert(`✅ Assesment tersimpan! Sisa sesi ${namaMurid} sekarang: ${sisaBaru} Sesi.`);
     }
 
-    const user = JSON.parse(localStorage.getItem('anam_user') || '{}');
+    const user = JSON.parse(localStorage.getItem('rpt_user') || '{}');
     if (user.role === 'admin' && typeof window.loadAdminDashboard === 'function') {
       window.loadAdminDashboard();
     }

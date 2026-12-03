@@ -69,7 +69,7 @@ window.kirimLogAssesmentWA = function ({ namaMurid, noWa, tanggal, namaCoach, ma
   const infoSisa = sisaSesi !== undefined && sisaSesi !== null ? `\n📊 *Sisa Sesi:* ${sisaSesi} Sesi` : '';
 
   const pesan =
-`*LAPORAN LATIHAN — ANAM SWIMMING COURSE* 🏊‍♂️
+`*LAPORAN LATIHAN — RPT SWIMMING — RIDZT PRIVATE TEAM* 🏊‍♂️
 
 👤 *Murid:* ${namaMurid}
 📅 *${hariTanggal}*
@@ -82,7 +82,7 @@ Terima kasih Ayah/Bunda! 🙏`;
   window.open(`https://wa.me/${waTujuan}?text=${encodeURIComponent(pesan)}`, '_blank');
 };
 
-window.chatAdmin = function (pesan = 'Halo Admin Anam Swimming Course, saya ingin tanya info kursus renang.') {
+window.chatAdmin = function (pesan = 'Halo Admin Ridzt Private Team (RPT Swimming), saya ingin tanya info kursus renang.') {
   window.open(`https://wa.me/${CLUB_INFO.waAdmin}?text=${encodeURIComponent(pesan)}`, '_blank');
 };
 
@@ -92,6 +92,6 @@ window.kirimPendaftaranWA = function () {
   const program = document.getElementById('reg-program').value;
   const wa = document.getElementById('reg-wa').value.trim();
 
-  const teks = `Halo Admin Anam Swimming Course, saya ingin mendaftarkan siswa baru:\n- Nama: ${nama}\n- Usia: ${usia} th\n- Program: ${program}\n- No WA: ${wa}`;
+  const teks = `Halo Admin Ridzt Private Team (RPT Swimming), saya ingin mendaftarkan siswa baru:\n- Nama: ${nama}\n- Usia: ${usia} th\n- Program: ${program}\n- No WA: ${wa}`;
   window.chatAdmin(teks);
 };

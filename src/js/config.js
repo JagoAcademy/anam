@@ -6,6 +6,6 @@ const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || 'sb_publisha
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 export const CLUB_INFO = {
-  nama: 'Anam Swimming Course',
+  nama: 'Ridzt Private Team (RPT Swimming)',
   waAdmin: '6287852587960',
 };

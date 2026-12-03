@@ -46,8 +46,8 @@ window.setFilterMurid = function (mode) {
     if (!el) return;
     if (key === mode) {
       el.className = key === 'tagih'
-        ? 'py-2 rounded-xl bg-anam-orange text-white text-[11px] font-bold transition'
-        : 'py-2 rounded-xl bg-anam-blue text-white text-[11px] font-bold transition';
+        ? 'py-2 rounded-xl bg-cyan-600 text-white text-[11px] font-bold transition'
+        : 'py-2 rounded-xl bg-rpt-blue text-white text-[11px] font-bold transition';
     } else {
       el.className = 'py-2 rounded-xl bg-slate-100 text-slate-600 text-[11px] font-bold transition';
     }
@@ -92,8 +92,8 @@ function renderLogAdmin() {
       <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm space-y-2">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <div class="font-extrabold text-sm text-anam-dark">${namaMurid}</div>
-            <div class="text-[11px] font-bold text-anam-blue mt-0.5">📅 ${hariTanggal}</div>
+            <div class="font-extrabold text-sm text-rpt-navy">${namaMurid}</div>
+            <div class="text-[11px] font-bold text-rpt-blue mt-0.5">📅 ${hariTanggal}</div>
             <div class="text-[11px] text-slate-500">👨‍🏫 Nama Coach: <b>${item.nama_coach || '-'}</b></div>
           </div>
           <button onclick="kirimWaLogAdmin(${item.id})" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-sm shrink-0">
@@ -102,7 +102,7 @@ function renderLogAdmin() {
         </div>
 
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700">
-          <div class="font-bold text-anam-dark mb-0.5">Latihan hari ini :</div>
+          <div class="font-bold text-rpt-navy mb-0.5">Latihan hari ini :</div>
           <div class="leading-relaxed whitespace-pre-line">${item.materi || '-'}</div>
         </div>
       </div>
@@ -144,7 +144,7 @@ function renderDaftarMurid() {
     const sesi = m.sisa_sesi ?? 0;
     let badgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
     if (sesi === 0) badgeClass = 'bg-red-50 text-red-600 border-red-200';
-    else if (sesi <= 2) badgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
+    else if (sesi <= 2) badgeClass = 'bg-cyan-50 text-cyan-700 border-cyan-300';
 
     const akunOrtu = m.users ? (m.users.no_wa || m.users.username) : 'Belum ditautkan';
 
@@ -152,8 +152,8 @@ function renderDaftarMurid() {
       <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="space-y-1">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="font-extrabold text-sm text-anam-dark">${m.nama_murid}</span>
-            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-50 text-anam-blue border border-sky-200">${m.program || 'Reguler'}</span>
+            <span class="font-extrabold text-sm text-rpt-navy">${m.nama_murid}</span>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-50 text-rpt-blue border border-sky-200">${m.program || 'Privat'}</span>
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${badgeClass}">
               Sisa: ${sesi} Sesi
             </span>
@@ -164,13 +164,13 @@ function renderDaftarMurid() {
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
-          <button onclick="bukaModalAssesment(${m.id_murid})" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-anam-dark text-[11px] font-bold transition" title="Isi Assesment & Kurangi 1 Sesi">
+          <button onclick="bukaModalAssesment(${m.id_murid})" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-rpt-navy text-[11px] font-bold transition" title="Isi Assesment & Kurangi 1 Sesi">
             -1 Sesi
           </button>
-          <button onclick="bukaModalTagih(${m.id_murid})" class="px-3 py-2 rounded-xl bg-anam-orange hover:bg-amber-600 text-white text-[11px] font-extrabold shadow-sm transition">
+          <button onclick="bukaModalTagih(${m.id_murid})" class="px-3 py-2 rounded-xl bg-rpt-blue hover:bg-cyan-600 text-white text-[11px] font-extrabold shadow-sm transition">
             💳 Tagih
           </button>
-          <button onclick="bukaModalMurid(${m.id_murid})" class="px-2.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-anam-blue text-[11px] font-bold transition">
+          <button onclick="bukaModalMurid(${m.id_murid})" class="px-2.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-rpt-blue text-[11px] font-bold transition">
             ✏️
           </button>
         </div>
@@ -187,7 +187,7 @@ window.bukaModalTagih = function (idMurid) {
   document.getElementById('tagih-sisa-sekarang').value = m.sisa_sesi ?? 0;
   document.getElementById('tagih-nama').value = m.nama_murid;
   document.getElementById('tagih-wa').value = m.no_wa || '';
-  document.getElementById('tagih-program').value = m.program || 'Reguler';
+  document.getElementById('tagih-program').value = m.program || 'Privat';
   document.getElementById('tagih-nominal').value = m.program === 'Privat' ? 600000 : 350000;
 
   document.getElementById('modal-tagih').classList.remove('hidden');
@@ -203,13 +203,13 @@ window.prosesKirimTagihanWA = function () {
 
   if (!wa) return alert('Nomor WhatsApp wali murid masih kosong!');
 
-  const infoRek = localStorage.getItem('anam_rekening') ||
-    'Transfer ke Rekening Anam Swimming Course\n(Silakan konfirmasi bukti transfer ke Admin)';
+  const infoRek = localStorage.getItem('rpt_rekening') ||
+    'Transfer ke Rekening Ridzt Private Team (RPT Swimming)\n(Silakan konfirmasi bukti transfer ke Admin)';
 
   const pesan =
 `Halo Ayah/Bunda dari *${nama}* 👋
 
-Menginfokan bahwa sesi latihan renang ananda di *Anam Swimming Course* saat ini tersisa *${sisaLama} sesi*.
+Menginfokan bahwa sesi latihan renang ananda di *Ridzt Private Team (RPT Swimming)* saat ini tersisa *${sisaLama} sesi*.
 
 Berikut rincian perpanjangan paket berikutnya:
 🏊‍♂️ *Program:* ${program} (+${tambahSesi} Sesi)
@@ -259,7 +259,7 @@ window.bukaModalMurid = async function (idMurid = null) {
     document.getElementById('murid-nama').value = m.nama_murid;
     document.getElementById('murid-panggilan').value = m.nama_panggilan || '';
     document.getElementById('murid-wa').value = m.no_wa || '';
-    document.getElementById('murid-program').value = m.program || 'Reguler';
+    document.getElementById('murid-program').value = m.program || 'Privat';
     document.getElementById('murid-sesi').value = m.sisa_sesi ?? 0;
     document.getElementById('murid-expired').value = m.expired_sesi || '';
     selectParent.value = m.parent_user_id || '';
@@ -269,7 +269,7 @@ window.bukaModalMurid = async function (idMurid = null) {
     document.getElementById('murid-nama').value = '';
     document.getElementById('murid-panggilan').value = '';
     document.getElementById('murid-wa').value = '';
-    document.getElementById('murid-program').value = 'Reguler';
+    document.getElementById('murid-program').value = 'Privat';
     document.getElementById('murid-sesi').value = 4;
     document.getElementById('murid-expired').value = '';
   }
@@ -340,12 +340,12 @@ window.simpanAkunBaru = async function () {
 
 window.bukaModalRekening = function () {
   document.getElementById('input-info-rekening').value =
-    localStorage.getItem('anam_rekening') || 'BCA a.n Anam Swimming Course\nNo. Rek: 1234567890';
+    localStorage.getItem('rpt_rekening') || 'BCA a.n Ridzt Private Team\nNo. Rek: 1234567890';
   document.getElementById('modal-rekening').classList.remove('hidden');
 };
 
 window.simpanInfoRekening = function () {
-  localStorage.setItem('anam_rekening', document.getElementById('input-info-rekening').value.trim());
+  localStorage.setItem('rpt_rekening', document.getElementById('input-info-rekening').value.trim());
   window.tutupModal('modal-rekening');
   alert('✅ Info rekening tersimpan untuk format tagihan WA.');
 };
